@@ -1,0 +1,56 @@
+{
+  "name": "@nitfeh/flight-planner",
+  "version": "0.0.0",
+  "description": "The TypeScript engine behind Nitfeh's flight planner.",
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/flight-planner.d.ts",
+      "import": "./dist/flight-planner.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "aviation",
+    "flight-planning",
+    "vfr",
+    "typescript"
+  ],
+  "homepage": "https://github.com/nitfeh/flight-planner#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nitfeh/flight-planner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nitfeh/flight-planner/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "test": "vitest",
+    "test:run": "vitest run --passWithNoTests",
+    "prepublishOnly": "pnpm test:run && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^20.19.43",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^4.1.12"
+  }
+}
