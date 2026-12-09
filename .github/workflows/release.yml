@@ -84,12 +84,12 @@ jobs:
       - name: Check the version is live
         run: |
           spec="$(node -p "require('./package.json').name")@$(node -p "require('./package.json').version")"
-          for attempt in 1 2 3 4 5 6; do
-            if npm view "$spec" version >/dev/null 2>&1; then
+          for attempt in $(seq 1 40); do
+            if npm view "$spec" version --prefer-online >/dev/null 2>&1; then
               echo "$spec is live on npm."
               exit 0
             fi
-            sleep 10
+            sleep 15
           done
-          echo "$spec is not live on npm. Look for it under Staged Packages on npmjs.com."
+          echo "$spec is not live on npm after 10 minutes. Look for it under Staged Packages on npmjs.com."
           exit 1
