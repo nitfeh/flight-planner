@@ -77,6 +77,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Publish to npm
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npm publish --provenance --access public
+        run: |
+          spec="$(node -p "require('./package.json').name")@$(node -p "require('./package.json').version")"
+          echo "Publishing $spec straight to npm, not staged."
+          npm publish --provenance --access public
+      - name: Check the version is live
+        run: |
+          spec="$(node -p "require('./package.json').name")@$(node -p "require('./package.json').version")"
+          for attempt in 1 2 3 4 5 6; do
+            if npm view "$spec" version >/dev/null 2>&1; then
+              echo "$spec is live on npm."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "$spec is not live on npm. Look for it under Staged Packages on npmjs.com."
+          exit 1
